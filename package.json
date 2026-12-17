@@ -1,0 +1,31 @@
+{
+  "name": "nexthedge-automation",
+  "version": "1.0.0",
+  "description": "UI + API test automation for NextHedge (EventAlpha) staging",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project='ui-*'",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --project='ui-*' --headed",
+    "auth:manual": "MANUAL_LOGIN=true playwright test --project=setup --headed",
+    "report": "playwright show-report",
+    "allure": "allure serve allure-results",
+    "typecheck": "tsc --noEmit",
+    "test:ui-mode": "playwright test --ui",
+    "test:stg": "TEST_ENV=STG_nxthedge playwright test",
+    "test:prod": "TEST_ENV=Prod_nxthedge playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.2.1",
+    "allure-playwright": "^3.4.5",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.4",
+    "pg": "^8.23.1",
+    "zod": "^3.25.76"
+  }
+}
